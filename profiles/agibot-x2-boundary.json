@@ -1,0 +1,18 @@
+{
+  "profile_id": "agibot-aimdk-readonly",
+  "profile_version": "0.1.0-draft.0",
+  "vendor": "AgiBot",
+  "model_scope": "X2 documentation candidate; other models are not implied",
+  "status": "simulation-only",
+  "sources": [
+    "https://x2-aimdk.agibot.com/zh-cn/v0.8.2/index.html",
+    "https://github.com/AimRT/AimRT"
+  ],
+  "capabilities": [
+    { "cluster": "C-01", "name": "capability.declaration", "requirement": "MANDATORY", "status": "DECLARED" },
+    { "cluster": "C-05", "name": "task.state", "requirement": "MANDATORY", "status": "SIMULATED" },
+    { "cluster": "S3-02", "name": "guide.start", "requirement": "OPTIONAL", "status": "SIMULATED" }
+  ],
+  "unsupported": ["joint-level commands", "velocity commands", "on-robot autonomous navigation", "safety certification"],
+  "required_for_live": ["official SDK", "model and hardware variant", "AimDK version", "ROS 2 distro", "network boundary", "local emergency stop", "manual takeover", "on-robot test report"]
+}

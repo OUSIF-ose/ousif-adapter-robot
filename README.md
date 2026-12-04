@@ -1,49 +1,28 @@
-# ousif-adapter-robot
+# OUSIF Robot Adapter
 
-> OUSIF 机器人适配器：服务机器人 / 四足机器人接入（待共建）。
+> 服务机器人、四足机器人与具身机器人的接入边界。本版本提供智元 AimDK／ROS 2／AimRT 方向的任务级演示，不包含真实运动控制。
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+## 当前交付
 
-## 关于 OUSIF
+- `src/agibot-aimrt.js`：OUSIF 高层任务、状态与能力声明边界。
+- `profiles/agibot-x2-boundary.json`：X2 文档候选 Profile、未支持能力和实机接入条件。
+- `fixtures/task-state.json`：高层任务状态样例。
+- `test/agibot.test.js`：任务映射、未知字段拒绝和无低层控制指令检查。
 
-OUSIF 用适配器把厂商私有协议翻译为统一开放标准，让设备一次接入、全域互联，平台一次开发、多品牌即插即用。
+```bash
+npm test
+```
 
-- GitHub: https://github.com/OUSIF-ose ｜ Gitee: https://gitee.com/ousif
-- 运行参考站点：https://152.136.39.242/ousif/
-- 交流与调研演示：http://43.136.64.97/
+当前 3 项测试通过。`vendor_topic=null`、`vendor_method=null` 表示不会猜测智元私有 Topic 或 SDK 方法；不会生成关节、速度或导航实机指令。
 
-## 本仓库定位
+## 公开资料
 
-| 项目 | 内容 |
-|---|---|
-| 层级 | 设备适配器（机器人） |
-| 责任 SIG | Adapter SIG |
-| 许可 | Apache-2.0 |
-| 站点状态 | `unitree` 待共建（SDK / DDS，待联调） |
+- [智元 AimDK X2 0.8.2 文档](https://x2-aimdk.agibot.com/zh-cn/v0.8.2/index.html)
+- [AimRT 开源运行时](https://github.com/AimRT/AimRT)
+- [AgiBot World](https://github.com/OpenDriveLab/AgiBot-World)
 
-## 站点口径
+真实适配需确认具体机型与硬件变体、官方 SDK、AimDK 版本、ROS 2 发行版、网络边界、本地急停、人工接管和实机测试。其他智元机型不因本 Profile 自动获得兼容声明。
 
-站点 `https://152.136.39.242/ousif/#adapters` 的 `unitree` 条目：需提交接口版本与实机测试证据，当前**不提供运动控制实现**。站点 S3「文旅景区与商超融合」使用 `guide.start`、`inspection.start`，首期不开放载客、编队飞行或支付开舱控制。
+机器人本地急停、避障、联锁和最小风险策略必须独立于我方中台。文旅导览演示不开放载客、支付开舱或高风险自主控制。
 
-## 共建路径
-
-1. 明确官方 SDK 授权、固件/接口版本与可提供的测试设备。
-2. 通过 `ousif-http` / `ousif-ws` / `mqtt5` 通用通道完成遥测、两阶段回执与控制租约校验。
-3. 机器人本地急停、避障与联锁必须独立于中台实现。
-4. 提交 `ousif-conformance-suite` 用例并登记受控联调证据后发布。
-
-## 协议口径（V1.0 草案）
-
-物模型三要素、能力分级 L1–L5（V1.0 到 L4；小设备 L1–L2 即可接入）、六级 Topic 七通道、18 位设备编码（2+4+12）。详见 `ousif-protocol-spec`。
-
-## 成熟度与边界
-
-站点明确区分「代码能力已实现」与「厂商实机及生产安全验证待完成」。本仓库不宣称对任何厂商型号的原生兼容认证。
-
-## 参与共建
-
-CLA/DCO 双轨；工具包 https://github.com/OUSIF-ose/ousif-cli/releases/download/adapter-kit-v0.6.0/ousif-adapter-kit.zip ，共建任务 https://152.136.39.242/ousif/#adapters 。GitHub/Gitee 通过镜像工作流对齐。
-
-## 许可
-
-Apache-2.0，见 [LICENSE](LICENSE)。
+许可：Apache-2.0。GitHub：[OUSIF-ose](https://github.com/OUSIF-ose)；Gitee：[ousif](https://gitee.com/ousif)。
