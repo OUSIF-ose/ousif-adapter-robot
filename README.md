@@ -1,31 +1,49 @@
 # ousif-adapter-robot
 
-> OUSIF Robot adapter (Unitree, UBTECH, etc.).
+> OUSIF 机器人适配器：服务机器人 / 四足机器人接入（待共建）。
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-## About OUSIF
+## 关于 OUSIF
 
-OUSIF (Open Unmanned Systems Interconnection Framework) is an open interconnection standard and connector hub for UAVs, UGVs, robots, USVs and urban infrastructure.
+OUSIF 用适配器把厂商私有协议翻译为统一开放标准，让设备一次接入、全域互联，平台一次开发、多品牌即插即用。
 
-- International main site (GitHub): https://github.com/OUSIF-ose
-- China mirror (Gitee): https://gitee.com/calvinusys
+- GitHub: https://github.com/OUSIF-ose ｜ Gitee: https://gitee.com/calvinusys
+- 运行参考站点：https://152.136.39.242/ousif/
+- 交流与调研演示：http://43.136.64.97/
 
-> Repositories are hosted under the `OUSIF-ose` organization. Gitee mirrors remain under `calvinusys` pending a Gitee organization.
+## 本仓库定位
 
-## Role in the project group
-
-| Item | Value |
+| 项目 | 内容 |
 |---|---|
-| Layer | Device adapter |
-| Language / format | Go |
-| Owner SIG | Adapter SIG |
-| License | Apache-2.0 |
+| 层级 | 设备适配器（机器人） |
+| 责任 SIG | Adapter SIG |
+| 许可 | Apache-2.0 |
+| 站点状态 | `unitree` 待共建（SDK / DDS，待联调） |
 
-## Contributing
+## 站点口径
 
-Contributions follow the CLA/DCO dual-track agreement. Code must pass unit tests, static analysis and security scanning before merge. Keep the GitHub and Gitee versions aligned through the mirror workflow.
+站点 `https://152.136.39.242/ousif/#adapters` 的 `unitree` 条目：需提交接口版本与实机测试证据，当前**不提供运动控制实现**。站点 S3「文旅景区与商超融合」使用 `guide.start`、`inspection.start`，首期不开放载客、编队飞行或支付开舱控制。
 
-## License
+## 共建路径
 
-See [LICENSE](LICENSE). Apache-2.0.
+1. 明确官方 SDK 授权、固件/接口版本与可提供的测试设备。
+2. 通过 `ousif-http` / `ousif-ws` / `mqtt5` 通用通道完成遥测、两阶段回执与控制租约校验。
+3. 机器人本地急停、避障与联锁必须独立于中台实现。
+4. 提交 `ousif-conformance-suite` 用例并登记受控联调证据后发布。
+
+## 协议口径（V1.0 草案）
+
+物模型三要素、能力分级 L1–L5（V1.0 到 L4；小设备 L1–L2 即可接入）、六级 Topic 七通道、18 位设备编码（2+4+12）。详见 `ousif-protocol-spec`。
+
+## 成熟度与边界
+
+站点明确区分「代码能力已实现」与「厂商实机及生产安全验证待完成」。本仓库不宣称对任何厂商型号的原生兼容认证。
+
+## 参与共建
+
+CLA/DCO 双轨；工具包 https://152.136.39.242/ousif/ousif-adapter-kit.zip ，共建任务 https://152.136.39.242/ousif/#adapters 。GitHub/Gitee 通过镜像工作流对齐。
+
+## 许可
+
+Apache-2.0，见 [LICENSE](LICENSE)。
