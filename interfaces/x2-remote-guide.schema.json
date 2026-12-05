@@ -8,7 +8,7 @@
   "properties": {
     "interface": { "const": "ousif.x2.rpc.v1" },
     "rpc_id": { "type": "string", "minLength": 1 },
-    "action": { "enum": ["status.query", "guide.start", "guide.pause", "guide.resume", "guide.stop", "speech.play", "safety.stop"] },
+    "action": { "enum": ["status.query", "scene.inspect", "guide.start", "guide.pause", "guide.resume", "guide.stop", "speech.play", "pose.perform", "safety.stop"] },
     "arguments": {
       "type": "object",
       "properties": {

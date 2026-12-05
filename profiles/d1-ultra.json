@@ -20,6 +20,7 @@
   "runtime": { "os": "Ubuntu 22.04", "gcc": "11+", "cmake": ">=3.8", "boost": "1.74", "eigen": "Eigen3" },
   "state_rates_hz": { "highlevel": 50, "lowlevel": 500 },
   "project_teleop_policy": { "send_rate_hz": 20, "command_ttl_ms": 250, "session_timeout_ms": 1200, "max_linear_x_m_s": 1.0, "people_present_max_linear_x_m_s": 0.5, "max_angular_z_rad_s": 0.5 },
+  "performance_policy": { "simulation_only": true, "work_zone_required": true, "actions": ["jump", "backflip", "forward", "backward", "circle"], "vendor_methods_verified": false, "live_hardware_estop_claim": false },
   "hardware_behavior": { "sdk_timeout_seconds": 3, "sdk_timeout_action": "damping_and_lie", "sdk_owns_control": true, "sdk_battery_protection": false },
   "unsupported": ["ROS native API", "navigation", "mapping", "waypoints", "automatic charging", "LowLevel in deployment", "unattended operation"]
 }

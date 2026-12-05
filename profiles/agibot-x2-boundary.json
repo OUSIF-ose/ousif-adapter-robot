@@ -14,7 +14,9 @@
     { "cluster": "C-02", "name": "business.state", "requirement": "OPTIONAL", "status": "SIMULATED" },
     { "cluster": "C-05", "name": "task.state", "requirement": "MANDATORY", "status": "SIMULATED" },
     { "cluster": "S3-02", "name": "guide.start/pause/resume/stop", "requirement": "OPTIONAL", "status": "SIMULATED" },
-    { "cluster": "S3-02", "name": "speech.play", "requirement": "OPTIONAL", "status": "SIMULATED" }
+    { "cluster": "S3-02", "name": "speech.play", "requirement": "OPTIONAL", "status": "SIMULATED" },
+    { "cluster": "C-05", "name": "scene.inspect", "requirement": "OPTIONAL", "status": "SIMULATED" },
+    { "cluster": "S3-02", "name": "pose.perform", "requirement": "OPTIONAL", "status": "SIMULATED" }
   ],
   "interface_policy": { "rpc": "low-frequency business control", "ros2": "on-demand state and events", "motion_commands": false },
   "runtime_candidates": { "os": "Ubuntu 22.04", "ros2": "Humble", "languages": ["Python", "C++"] },

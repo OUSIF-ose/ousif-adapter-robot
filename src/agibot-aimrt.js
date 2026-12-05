@@ -1,12 +1,12 @@
 export const manifest = {
-  id: 'agibot-aimrt', name: '智元灵犀 X2 · RPC 远程导览边界演示', vendor: 'AgiBot Lingxi X2',
-  protocol: 'OUSIF low-frequency task / HTTP JSON RPC binding / optional ROS 2 state', version: '0.2.0-draft.0', status: 'simulation-ready', live: false,
+  id: 'agibot-aimrt', name: '智元灵犀 X2 · RPC 导览与模拟指挥边界', vendor: 'AgiBot Lingxi X2',
+  protocol: 'OUSIF low-frequency task / HTTP JSON RPC binding / optional ROS 2 state', version: '0.3.0-draft.0', status: 'simulation-ready', live: false,
   vendor_integration: 'pending-exact-rpc-path-method-sdk-version-and-on-robot-validation',
-  capabilities: ['低频状态查询', '导览开始／暂停／继续／停止', '讲解调度', '按需 ROS 2 状态感知', '现场接管审计'],
-  actions: ['status.query', 'guide.start', 'guide.pause', 'guide.resume', 'guide.stop', 'speech.play', 'inspection.start', 'safety.stop'],
-  unsupported: ['高频摇杆', '关节控制', '速度／力矩控制', 'RPC 实时运动', '绕过本地急停', '无人值守'],
+  capabilities: ['低频状态查询', '导览开始／暂停／继续／停止', '讲解调度', '按需 ROS 2 状态感知', '现场接管审计', '模拟场地探查', '语音与预设姿势联动'],
+  actions: ['status.query', 'scene.inspect', 'guide.start', 'guide.pause', 'guide.resume', 'guide.stop', 'speech.play', 'pose.perform', 'inspection.start', 'safety.stop'],
+  unsupported: ['高频摇杆', '关节控制', '速度／力矩控制', 'RPC 实时运动', '绕过本地急停', '未经审核的实机建图与动作编排', '无人值守'],
   interface_policy: { rpc: 'low-frequency-task-only', ros2: 'on-demand-state-and-events-only', hardware_estop: 'L1+R1+创建键；全身卸力瘫倒，须保护架和现场演练' },
-  evidence: '用户提供的灵犀 X2 使用与二开指南＋模拟 RPC；未绑定实际 RPC 路径／方法、未连接机器人',
+  evidence: '用户提供的灵犀 X2 指南与智元导览方案＋模拟 RPC；未绑定实际 RPC 路径／方法、未连接机器人',
 };
 
 const FORBIDDEN_KEYS = new Set(['cmd_vel', 'velocity', 'linear', 'angular', 'linear_x_m_s', 'angular_z_rad_s', 'joint', 'joints', 'torque', 'motor_command']);
@@ -22,11 +22,11 @@ const assertBusinessPayload = (value) => {
 };
 
 export class AgiBotAimrtAdapter {
-  constructor() { this.manifest = manifest; }
+  constructor() { this.manifest = manifest; this.connected = false; }
   async initialize() {}
-  async connect() { if (process.env.OUSIF_ALLOW_LIVE === 'true') throw new Error('Live X2 transport requires reviewed RPC paths, methods and on-robot acceptance'); }
-  async disconnect() {}
-  async healthCheck() { return { status: 'simulation', live: false, control_mode: 'low-frequency-remote-guide-only' }; }
+  async connect() { if (process.env.OUSIF_ALLOW_LIVE === 'true') throw new Error('Live X2 transport requires reviewed RPC paths, methods and on-robot acceptance'); this.connected = true; }
+  async disconnect() { this.connected = false; }
+  async healthCheck() { return { status: 'simulation', live: false, control_mode: 'low-frequency-remote-guide-and-simulated-cues', connected: this.connected }; }
   supports(action) { return manifest.actions.includes(action); }
   supportsTeleop() { return false; }
 
@@ -39,7 +39,10 @@ export class AgiBotAimrtAdapter {
       if (payload.text && (typeof payload.text !== 'string' || payload.text.length > 500)) throw new RangeError('speech text must be a string of at most 500 characters');
       if (payload.content_id && !/^[A-Za-z0-9_.:-]{1,128}$/.test(payload.content_id)) throw new RangeError('speech content_id format is invalid');
     }
-    return {
+    if (action === 'pose.perform' && (!/^[A-Za-z0-9_.:-]{1,128}$/.test(payload.preset_id || '') || !payload.cue_id)) {
+      throw new RangeError('pose.perform requires a reviewed preset_id and cue_id');
+    }
+    const request = {
       interface: 'ousif.x2.rpc.v1', rpc_id: transaction_id, action, arguments: payload,
       transport: 'HTTP_JSON_RPC_LOW_FREQUENCY', vendor_path: null, vendor_method: null, vendor_topic: null,
       live_valid: false, simulation: true,
@@ -47,6 +50,15 @@ export class AgiBotAimrtAdapter {
         ? '软件安全停止语义预览；不等于硬件急停。真实急停会导致全身卸力瘫倒，须由现场人员按官方流程执行'
         : '低频业务语义预览；现场遥控接管和本体安全策略优先，不包含关节、速度或力矩指令',
     };
+    if (action === 'scene.inspect') {
+      request.work_zone = {
+        zone_id: `SIM-ZONE-${String(transaction_id).replaceAll('-', '').slice(0, 8).toUpperCase()}`,
+        scene_id: payload.scene_id || 'circus-demo', shape: 'circle', center_m: { x: 0, y: 0 }, radius_m: 3,
+        coordinate_frame: 'SIMULATION_LOCAL', source: 'SIMULATED_X2_SCENE_INSPECTION',
+        verified_on_device: false, simulation: true,
+      };
+    }
+    return request;
   }
 
   parseMessage({ message }) {
@@ -86,13 +98,13 @@ export class AgiBotAimrtAdapter {
     return {
       ...request,
       task: { type: envelope.name, arguments: envelope.payload },
-      middleware: { runtime: 'HTTP JSON RPC / optional ROS 2 AimRT state', connected: false },
+      middleware: { runtime: 'HTTP JSON RPC / optional ROS 2 AimRT state', connected: this.connected },
     };
   }
 
   async dispatch(envelope) {
     if (!this.supports(envelope.name)) throw new Error('X2 boundary does not declare this action');
-    return { accepted: true, simulation: true, vendor_transaction_id: null, vendor_message: this.encapsulateMessage(envelope), notice: '已生成 X2 低频业务／远程导览预览；未调用 RPC、AimDK、ROS 2 或真实机器人。' };
+    return { accepted: true, simulation: true, vendor_transaction_id: null, vendor_message: this.encapsulateMessage(envelope), notice: '已生成 X2 低频业务／模拟指挥预览；未调用 RPC、AimDK、ROS 2 或真实机器人。' };
   }
 }
 export const createAdapter = () => new AgiBotAimrtAdapter();
