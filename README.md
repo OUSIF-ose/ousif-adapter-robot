@@ -67,3 +67,22 @@ S4 可通过 `POST /connector/v1/demo/scenarios/S4/run` 或控制台按钮运行
 - [灵犀 X2 官方产品页](https://www.agibot.com.cn/products/X2)
 
 许可：Apache-2.0。GitHub：[OUSIF-ose](https://github.com/OUSIF-ose)；Gitee：[ousif](https://gitee.com/ousif)。
+
+<!-- OUSIF-ENGLISH-SECTION -->
+## English
+
+> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
+
+**Scope:** OUSIF interface examples for AgiBot D1 Ultra quadruped and Lingxi X2 embodied robot: runnable simulation adapters, schemas, clients, S4 dual-robot choreography and deployment boundaries; no live-device compatibility claim.
+
+**D1 Ultra:** `src/agibot-d1-ultra.js` implements HighLevel semantics, speed limits, state parsing, software stop, work fence and five simulated performance actions. `profiles/d1-ultra.json`, `interfaces/d1-ultra-teleop.schema.json` (20 Hz, 250 ms TTL), `bindings/d1-highlevel.binding.json` (vendor functions are `null`) and example teleop client/edge-agent config are included.
+**X2:** `src/agibot-aimrt.js` implements low-frequency RPC remote guidance, narration scheduling, state parsing and simulated venue exploration. `bindings/x2-remote-guide.binding.json` keeps actual RPC paths and methods `null`; software stop is not a hardware emergency stop.
+**S4:** X2 acts as conductor, D1 as performer; 18 transactions with five cue groups (jump, backflip, forward, backward, circle) and a simulated circular fence, all marked as simulation evidence.
+**Quick start:** `npm test` (20 adapter tests); run `examples/d1-teleop-client.mjs` and `examples/x2-remote-guide-client.mjs` against a local core, or trigger `POST /connector/v1/demo/scenarios/S4/run`.
+**Live-device gates:** verified model/firmware/SDK versions, site safety review, local watchdog, human takeover and staged simulation → shadow → supervised controlled trials. See the two device deployment guides in `ousif-docs`.
+
+**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
+
+**License:** Apache-2.0.
+
+**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
