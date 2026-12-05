@@ -75,7 +75,7 @@ S4 可通过 `POST /connector/v1/demo/scenarios/S4/run` 或控制台按钮运行
 
 **Scope:** OUSIF interface examples for AgiBot D1 Ultra quadruped and Lingxi X2 embodied robot: runnable simulation adapters, schemas, clients, S4 dual-robot choreography and deployment boundaries; no live-device compatibility claim.
 
-**D1 Ultra:** `src/agibot-d1-ultra.js` implements HighLevel semantics, speed limits, state parsing, software stop, work fence and five simulated performance actions. `profiles/d1-ultra.json`, `interfaces/d1-ultra-teleop.schema.json` (20 Hz, 250 ms TTL), `bindings/d1-highlevel.binding.json` (vendor functions are `null`) and example teleop client/edge-agent config are included.
+**D1 Ultra:** `src/agibot-d1-ultra.js` implements HighLevel semantics, speed limits, state parsing, software stop, work zones and five simulated performance actions. `profiles/d1-ultra.json`, `interfaces/d1-ultra-teleop.schema.json` (20 Hz, 250 ms TTL), `bindings/d1-highlevel.binding.json` (vendor functions are `null`) and example teleop client/edge-agent config are included.
 **X2:** `src/agibot-aimrt.js` implements low-frequency RPC remote guidance, narration scheduling, state parsing and simulated venue exploration. `bindings/x2-remote-guide.binding.json` keeps actual RPC paths and methods `null`; software stop is not a hardware emergency stop.
 **S4:** X2 acts as conductor, D1 as performer; 18 transactions with five cue groups (jump, backflip, forward, backward, circle) and a simulated circular fence, all marked as simulation evidence.
 **Quick start:** `npm test` (20 adapter tests); run `examples/d1-teleop-client.mjs` and `examples/x2-remote-guide-client.mjs` against a local core, or trigger `POST /connector/v1/demo/scenarios/S4/run`.
