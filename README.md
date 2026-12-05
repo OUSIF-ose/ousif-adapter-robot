@@ -50,6 +50,8 @@ S4 可通过 `POST /connector/v1/demo/scenarios/S4/run` 或控制台按钮运行
 
 当前 20 项适配器测试通过；核心仓库另有 37 项测试，其中包含 S4 双机协同和两个示例客户端的真实 HTTP 端到端验证。`vendor_path=null`、`vendor_method=null`、`vendor_topic=null` 表示不会猜测私有 RPC、Topic 或 SDK 方法。
 
+同一 `npm test` 命令还会检查本中英文 README 的双向链接、共享标识符和安全语义。
+
 ## 实机接入前置条件
 
 1. 取得厂商交付的精确型号、固件、SDK／AimDK 版本和接口文档，并审核函数签名、坐标系、单位、超时和错误码。
@@ -57,7 +59,7 @@ S4 可通过 `POST /connector/v1/demo/scenarios/S4/run` 或控制台按钮运行
 3. 将 SDK／RPC 绑定放在机器人所在边缘代理，不把设备 SDK 或 RPC 直接暴露到公网。
 4. 先模拟，再 Shadow／只读，再在空旷受控场地进行短时有人旁站测试；每阶段独立留证并可回滚。
 5. S4 实机化还需审核实际建图／探查、围栏坐标、动作可用性、预设姿势 ID、语音内容、cue 时序和异常停止；未完成前只能运行模拟。
-6. 按 `ousif-docs/D1_ULTRA_TELEOP_DEPLOYMENT.md` 和 `ousif-docs/X2_REMOTE_GUIDE_DEPLOYMENT.md` 完成部署与验收。
+6. 按 `ousif-docs/D1_ULTRA_TELEOP_DEPLOYMENT.md` 和 `ousif-docs/X2_REMOTE_GUIDE_DEPLOYMENT.md` 完成部署与验收；同目录提供完整英文版。
 
 ## 公开资料
 
@@ -69,20 +71,6 @@ S4 可通过 `POST /connector/v1/demo/scenarios/S4/run` 或控制台按钮运行
 许可：Apache-2.0。GitHub：[OUSIF-ose](https://github.com/OUSIF-ose)；Gitee：[ousif](https://gitee.com/ousif)。
 
 <!-- OUSIF-ENGLISH-SECTION -->
-## English
+## Full English version
 
-> English companion for international contributors. The Chinese text above is the working source of truth; this section is maintained in sync with it.
-
-**Scope:** OUSIF interface examples for AgiBot D1 Ultra quadruped and Lingxi X2 embodied robot: runnable simulation adapters, schemas, clients, S4 dual-robot choreography and deployment boundaries; no live-device compatibility claim.
-
-**D1 Ultra:** `src/agibot-d1-ultra.js` implements HighLevel semantics, speed limits, state parsing, software stop, work zones and five simulated performance actions. `profiles/d1-ultra.json`, `interfaces/d1-ultra-teleop.schema.json` (20 Hz, 250 ms TTL), `bindings/d1-highlevel.binding.json` (vendor functions are `null`) and example teleop client/edge-agent config are included.
-**X2:** `src/agibot-aimrt.js` implements low-frequency RPC remote guidance, narration scheduling, state parsing and simulated venue exploration. `bindings/x2-remote-guide.binding.json` keeps actual RPC paths and methods `null`; software stop is not a hardware emergency stop.
-**S4:** X2 acts as conductor, D1 as performer; 18 transactions with five cue groups (jump, backflip, forward, backward, circle) and a simulated circular fence, all marked as simulation evidence.
-**Quick start:** `npm test` (20 adapter tests); run `examples/d1-teleop-client.mjs` and `examples/x2-remote-guide-client.mjs` against a local core, or trigger `POST /connector/v1/demo/scenarios/S4/run`.
-**Live-device gates:** verified model/firmware/SDK versions, site safety review, local watchdog, human takeover and staged simulation → shadow → supervised controlled trials. See the two device deployment guides in `ousif-docs`.
-
-**Contributing:** Issues and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/OUSIF-ose/.github/blob/main/CONTRIBUTING.md) and [ousif-docs/COMMUNITY.md](https://github.com/OUSIF-ose/ousif-docs/blob/main/COMMUNITY.md). Please label evidence as *implemented*, *simulated*, *pending integration* or *planned*; never present plans or simulations as certified results.
-
-**License:** Apache-2.0.
-
-**Mirrors:** [GitHub OUSIF-ose](https://github.com/OUSIF-ose) (international primary) | [Gitee ousif](https://gitee.com/ousif) (China mirror).
+[Read the complete English translation](README.en.md). The Chinese document is the working source of truth; both language versions must be updated in the same change.
