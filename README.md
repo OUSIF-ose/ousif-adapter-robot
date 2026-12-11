@@ -1,5 +1,7 @@
 # OUSIF Robot Adapter
 
+> **已迁移**：本仓库已连同完整提交历史并入 [ousif-connector-core](https://github.com/OUSIF-ose/ousif-connector-core) 的 [`adapters/agibot`](https://github.com/OUSIF-ose/ousif-connector-core/tree/main/adapters/agibot) 目录，后续开发、Issue 和 PR 都在那里进行。本仓库不再更新，以下内容仅供追溯。
+
 > 智元 D1 Ultra 四足机器人与灵犀 X2 具身机器人的 OUSIF 接口示例。当前交付为可运行的模拟适配器、Schema、客户端、S4 马戏表演编排和部署边界，不包含实机兼容声明。
 
 ## 当前交付
