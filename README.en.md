@@ -1,5 +1,7 @@
 # OUSIF Robot Adapter
 
+> **Moved:** this repository has been merged, with its full commit history, into [`adapters/agibot`](https://github.com/OUSIF-ose/ousif-connector-core/tree/main/adapters/agibot) of [ousif-connector-core](https://github.com/OUSIF-ose/ousif-connector-core). Development, issues and pull requests continue there. This repository is no longer updated; the content below is kept for reference only.
+
 > OUSIF interface examples for the AgiBot D1 Ultra quadruped and the Lingxi X2 embodied robot. The current delivery contains runnable simulation adapters, schemas, clients, S4 circus choreography and deployment boundaries. No live-device compatibility is claimed.
 >
 > This is the full English translation of [`README.md`](README.md). The Chinese document is the working source of truth; both language versions must be updated in the same change.
